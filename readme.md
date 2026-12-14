@@ -18,7 +18,7 @@ Since CiviProspect is an extended part of CiviCase, all CiviCase reports in Civi
 ## How do I get CiviProspect?
 CiviProspect needs CiviCRM 5.51 or later. If you are on an earlier version of CiviCRM, you will need to upgrade your site first, or contact info@compucorp.co.uk if you need help to do so.
 
-If this is the first time you use an extension, please see [Here](http://wiki.civicrm.org/confluence/display/CRMDOC/Extensions "CiviCRM Extensions Installation") for full instructions and information on how to set and configure extensions.
+If this is the first time you use an extension, please see the [CiviCRM extensions guide](https://docs.civicrm.org/sysadmin/en/latest/customize/extensions/ "CiviCRM Extensions Installation") for full instructions and information on how to set and configure extensions.
 
 You can get the latest release of CiviProspect from [CiviCRM extension directory page](https://civicrm.org/extensions/civiprospect) or our [Github repository release page](https://github.com/compucorp/uk.co.compucorp.civicrm.prospect/releases).
 
@@ -27,7 +27,7 @@ CiviProspect does not require any additional configurations. For basic CiviCase 
 
 ### Technical Requirements
 * CiviCRM 5.51 or later. The automated tests run on CiviCRM 6.4.1 with PHP 8.3.
-* [CiviCase](https://github.com/compucorp/uk.co.compucorp.civicase/releases), preferably the latest version, with its own dependencies ([Shoreditch](https://github.com/civicrm/org.civicrm.shoreditch) and [Usermenu](https://github.com/compucorp/uk.co.compucorp.usermenu)).
+* [CiviCase](https://github.com/compucorp/uk.co.compucorp.civicase/releases), preferably the latest version, with the extensions CiviCase requires.
 
 ## Running the tests
 CiviProspect has a JavaScript (Karma/Jasmine) test suite under `ang/test`. It runs against an installed CiviCRM site, because the Karma config uses `cv` to find CiviCRM core and CiviCase. From the extension directory, with Node from `.nvmrc` and Chrome available (set `CHROME_BIN` if Chrome is not on the default path):
