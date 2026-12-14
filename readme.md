@@ -1,4 +1,4 @@
-[![Build Status](https://github.com/compucorp/uk.co.compucorp.civicrm.prospect/workflows/Tests/badge.svg)](https://github.com/compucorp/uk.co.compucorp.civicrm.prospect/workflows/Tests/badge.svg)
+[![Tests](https://github.com/compucorp/uk.co.compucorp.civicrm.prospect/actions/workflows/unit-test.yml/badge.svg)](https://github.com/compucorp/uk.co.compucorp.civicrm.prospect/actions/workflows/unit-test.yml)
 
 # CiviProspect
 ## Is CiviProspect for me?
@@ -16,9 +16,9 @@ When a prospect becomes successful, you can easily convert the prospect into a c
 Since CiviProspect is an extended part of CiviCase, all CiviCase reports in CiviCRM can be used to report on CiviProspect. Apart from these default reports in CiviCRM, we also integrated CiviProspect with the powerful [ Pivot Reports extension](https://civicrm.org/extensions/civicrm-pivot-reports). Install the extension and you can start create your own flexible prospect reports!
 
 ## How do I get CiviProspect?
-CiviProspect is designed to work with CiviCRM 4.7.x or 5.x plus. If you are on an earlier version of CiviCRM, you will need to upgrade your site first or contact info@compucorp.co.uk if you needs assistance to do so.
+CiviProspect needs CiviCRM 5.51 or later. If you are on an earlier version of CiviCRM, you will need to upgrade your site first, or contact info@compucorp.co.uk if you need help to do so.
 
-If your CiviCRM is already on CiviCRM 4.7.x or 5.x plus and this is the first time you use an extension,  please see [Here](http://wiki.civicrm.org/confluence/display/CRMDOC/Extensions "CiviCRM Extensions Installation") for full instructions and information on how to set and configure extensions.
+If this is the first time you use an extension, please see the [CiviCRM extensions guide](https://docs.civicrm.org/sysadmin/en/latest/customize/extensions/ "CiviCRM Extensions Installation") for full instructions and information on how to set and configure extensions.
 
 You can get the latest release of CiviProspect from [CiviCRM extension directory page](https://civicrm.org/extensions/civiprospect) or our [Github repository release page](https://github.com/compucorp/uk.co.compucorp.civicrm.prospect/releases).
 
@@ -26,7 +26,18 @@ You can get the latest release of CiviProspect from [CiviCRM extension directory
 CiviProspect does not require any additional configurations. For basic CiviCase configurations, please visit  [here](https://docs.civicrm.org/user/en/latest/case-management/set-up/) .
 
 ### Technical Requirements
-* [CiviCase](https://github.com/compucorp/uk.co.compucorp.civicase/releases): version >= v1.0.0-beta.5, preferably the latest version. Exact CiviCRM and PHP versions can be found on the [CiviCase Repository](https://github.com/compucorp/uk.co.compucorp.civicase#technical-requirements).
+* CiviCRM 5.51 or later. The automated tests run on CiviCRM 6.4.1 with PHP 8.3.
+* [CiviCase](https://github.com/compucorp/uk.co.compucorp.civicase/releases), preferably the latest version, with the extensions CiviCase requires.
+
+## Running the tests
+CiviProspect has a JavaScript (Karma/Jasmine) test suite under `ang/test`. It runs against an installed CiviCRM site, because the Karma config uses `cv` to find CiviCRM core and CiviCase. From the extension directory, with Node from `.nvmrc` and Chrome available (set `CHROME_BIN` if Chrome is not on the default path):
+
+```bash
+npm ci
+npx gulp test
+```
+
+The GitHub Actions workflow in `.github/workflows/unit-test.yml` builds such a site and runs this suite on every pull request.
 
 ## Support
 CiviCRM extension directory page: [https://civicrm.org/extensions/civiprospect](https://civicrm.org/extensions/civiprospect)
